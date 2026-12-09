@@ -26,7 +26,6 @@ public class CourseController {
         this.courseService = courseService;
     }
 
-    // Any authenticated user can view all courses
     @GetMapping
     public ResponseEntity<List<Course>> getAllCourses() {
 
@@ -35,34 +34,36 @@ public class CourseController {
         );
     }
 
-    // Any authenticated user can view a single course
     @GetMapping("/{id}")
     public ResponseEntity<?> getCourseById(
             @PathVariable Long id) {
 
-        return courseService.getCourseById(id)
-                .map(ResponseEntity::ok)
-                .orElse(
-                        ResponseEntity
-                                .status(HttpStatus.NOT_FOUND)
-                                .body("Course not found")
-                );
+        Course course = courseService
+                .getCourseById(id)
+                .orElse(null);
+
+        if (course == null) {
+            return ResponseEntity
+                    .status(HttpStatus.NOT_FOUND)
+                    .body("Course not found");
+        }
+
+        return ResponseEntity.ok(course);
     }
 
-    // Only INSTRUCTOR and ADMIN can create courses
     @PostMapping
     @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
     public ResponseEntity<Course> createCourse(
             @RequestBody Course course) {
 
-        Course savedCourse = courseService.saveCourse(course);
+        Course savedCourse =
+                courseService.saveCourse(course);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(savedCourse);
     }
 
-    // Only INSTRUCTOR and ADMIN can delete courses
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('INSTRUCTOR', 'ADMIN')")
     public ResponseEntity<String> deleteCourse(
