@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartLMS | Student Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="dashboard-header">
+        <a class="brand" href="dashboard.html">
+            <span class="brand-logo">S</span>
+            <span>SmartLMS</span>
+        </a>
+
+        <div class="header-right">
+            <span id="studentName">Student</span>
+
+            <button
+                type="button"
+                id="logoutButton"
+                class="logout-button">
+                Logout
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <p class="eyebrow">STUDENT PORTAL</p>
+
+            <h1>
+                Welcome back,
+                <span id="welcomeName">Student</span>!
+            </h1>
+
+            <p>
+                Continue learning and improve your skills one topic at a time.
+            </p>
+        </section>
+
+        <!-- Dashboard Summary -->
+        <section class="summary-grid">
+
+            <article class="summary-card">
+                <div class="summary-icon purple">📚</div>
+                <h2>My Courses</h2>
+                <p>Explore your available courses and lessons.</p>
+                <a href="#courses">View courses →</a>
+            </article>
+
+            <article class="summary-card">
+                <div class="summary-icon blue">📝</div>
+                <h2>Quizzes</h2>
+                <p>Practice questions and check your understanding.</p>
+                <a href="#quizzes">View quizzes →</a>
+            </article>
+
+            <article class="summary-card">
+                <div class="summary-icon green">📊</div>
+                <h2>My Performance</h2>
+                <p>Understand your topic-wise learning progress.</p>
+                <a href="#performance">View performance →</a>
+            </article>
+
+            <article class="summary-card">
+                <div class="summary-icon orange">💡</div>
+                <h2>Smart Recommendations</h2>
+                <p>Find topics and lessons that need your attention.</p>
+                <a href="#recommendations">View recommendations →</a>
+            </article>
+
+        </section>
+
+        <!-- My Learning -->
+        <section class="content-section" id="courses">
+            <div class="section-heading">
+                <div>
+                    <h2>My Learning</h2>
+                    <p>Courses available for your learning journey.</p>
+                </div>
+            </div>
+
+            <div class="content-panel">
+                <p class="placeholder-text">Loading courses...</p>
+            </div>
+        </section>
+
+        <!-- Quiz Center -->
+        <section class="content-section" id="quizzes">
+            <div class="section-heading">
+                <div>
+                    <h2>Quiz Center</h2>
+                    <p>
+                        Test your knowledge after completing lessons.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-panel">
+                <p class="placeholder-text">Loading quizzes...</p>
+            </div>
+        </section>
+
+        <!-- Topic Performance -->
+        <section class="content-section" id="performance">
+            <div class="section-heading">
+                <div>
+                    <h2>Topic-wise Performance</h2>
+                    <p>
+                        Identify your strengths and areas for improvement.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-panel">
+                <p class="placeholder-text">
+                    Your topic performance will appear here.
+                </p>
+            </div>
+        </section>
+
+        <!-- Recommendations -->
+        <section class="content-section" id="recommendations">
+            <div class="section-heading">
+                <div>
+                    <h2>Recommended for You</h2>
+                    <p>
+                        Personalized suggestions based on your learning
+                        performance.
+                    </p>
+                </div>
+            </div>
+
+            <div class="content-panel">
+                <p class="placeholder-text">
+                    Your personalized recommendations will appear here.
+                </p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            SmartLMS — Learn smarter, one topic at a time.
+        </footer>
+
+    </main>
+
+    <!-- Dashboard JavaScript -->
+    <script src="js/dashboard.js?v=3"></script>
+
+</body>
+</html>
+

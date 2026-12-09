@@ -19,3 +19,14 @@ Thumbs.db
 
 # Logs
 *.log
+# Smart LMS migration helper files (root folder only)
+/frontend_backup/
+/upload_batch/
+/migration_part2.txt
+/part2a.txt
+/part2b.txt
+/schema.sql
+/check_models.py
+
+# Real credentials stay out of git
+backend/src/main/resources/application.properties
