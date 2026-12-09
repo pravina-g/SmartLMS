@@ -1,5 +1,6 @@
-
 package com.smartlms.backend.entity;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -22,6 +23,7 @@ public class QuestionOption {
     @Column(name = "option_text", nullable = false, length = 500)
     private String optionText;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(name = "is_correct", nullable = false)
     private boolean correct = false;
 
